@@ -27,5 +27,15 @@ def logout():
     response.set_cookie('session', '', expires=0)
     return response
 
+@app.route('/refresh', methods=['GET'])
+def refresh():
+    # Check if the user is logged in
+    if 'session' in session_state and 'just_logged_out' not in session_state:
+        # Refresh the session
+        session_state.just_logged_out = False
+        return jsonify({'message': 'Session refreshed'})
+    else:
+        return jsonify({'message': 'User not logged in'}), 401
+
 if __name__ == '__main__':
     app.run(debug=True)
