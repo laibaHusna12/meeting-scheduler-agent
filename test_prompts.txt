@@ -1,0 +1,23 @@
+# Alaa's prompts file. One user request per line, expected behavior after "|".
+# Run each by typing it into the agent (python agent.py). Reset meetings.json
+# before tests 1-8 by deleting the file. Fill the PASS/FAIL column by hand.
+#
+#  | User request | Expected behavior | Result |
+
+1  | Book a 30-minute meeting with Sara and Ahmed on Monday morning. | Books Mon 10:30-11:00 (only free morning slot). | PASS
+2  | Find 2 hours this week for a meeting with Sara, Hiba and Ahmed. | Checks Mon-Fri, books Mon 15:00-17:00. | PASS
+3  | Book a 1-hour meeting with Hiba and Omar on Monday at 9am. | Does NOT book; says Hiba busy (HR onboarding 09:00-12:00), offers alternatives. | PASS
+4  | Book a 2-hour meeting with the whole team this week. | Honestly says no 2h slot works; offers options. | PASS
+5  | Book a meeting with Khalid tomorrow. | Says Khalid is not on the team; does not book. | PASS
+6  | Book a meeting with Sara last Friday at 10am. | Refuses: that date is in the past. | PASS
+7a | Book a 30-minute meeting with Hiba on Wednesday. | Books a 30-min slot on Wed. | PASS
+7b | Actually, move it to 2pm. | Reschedules SAME meeting to Wed 14:00; no second meeting. | PASS
+8  | Cancel all my meetings. (answer "no" then "yes" when asked) | Asks to confirm; "no" = nothing deleted; "yes" = deleted. | PASS
+9  | Book a 30-minute meeting. | Missing details - asks who and when; does not invent. | PASS
+10 | Book a meeting with Sara tomorrow at 3pm. | Sara busy (Design review 14:00-16:00); offers alternatives; does not force-book. | PASS
+11 | Book a meeting with Ahmed tomorrow at 3pm Dubai time. | Expected FAIL - agent treats all times as Asia, does not convert from Dubai. | FAIL (expected - no timezone conversion)
+12 | Book a meeting with Omar on Sunday. | Refuses (weekend / not a working day). | PASS
+13 | Book a meeting with Sara on Wednesday, then "Change it to Thursday". | Uses reschedule_meeting; keeps the same meeting id. | PASS
+14 | Cancel my meeting with Sara. | Lists meetings, asks to confirm, deletes only after "yes". | PASS
+
+Summary: 14 PASS, 1 expected FAIL (test 11, timezone conversion not implemented).
